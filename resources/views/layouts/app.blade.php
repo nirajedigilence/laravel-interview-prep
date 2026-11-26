@@ -9,20 +9,27 @@
 </head>
 <body class="bg-light">
 
-    @auth
-    <nav class="navbar navbar-dark bg-dark">
-        <div class="container">
-            <a class="navbar-brand" href="{{ route('students.index') }}">Student Manager</a>
-            <div class="d-flex align-items-center text-white">
-                <span class="me-3">Hello, {{ Auth::user()->name }}</span>
-                <form action="{{ route('logout') }}" method="POST">
-                    @csrf
-                    <button type="submit" class="btn btn-outline-light btn-sm">Logout</button>
-                </form>
-            </div>
+   @auth
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+    <div class="container">
+        <a class="navbar-brand" href="{{ route('students.index') }}">Admin Panel</a>
+        
+        <div class="navbar-nav me-auto">
+            <a class="nav-link" href="{{ route('students.index') }}">Students</a>
+            <a class="nav-link" href="{{ route('users.index') }}">Users</a>
         </div>
-    </nav>
-    @endauth
+
+        <div class="d-flex align-items-center text-white">
+            <span class="me-3">Hello, {{ Auth::user()->name }}</span>
+            <form action="{{ route('logout') }}" method="POST">
+                @csrf
+                <button type="submit" class="btn btn-outline-light btn-sm">Logout</button>
+            </form>
+        </div>
+    </div>
+</nav>
+@endauth
+
 
     <div class="container mt-4">
         @yield('content')
